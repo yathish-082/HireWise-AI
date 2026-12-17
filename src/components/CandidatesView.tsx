@@ -323,7 +323,7 @@ export function CandidatesView({
           type="button"
           disabled={compareIds.length < 2}
           onClick={() => setShowCompareModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-45 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1D7AFC] hover:bg-[#1565D8] disabled:opacity-45 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
         >
           <GitCompare className="w-4 h-4" />
           <span>Compare ({compareIds.length}/4)</span>
@@ -414,7 +414,7 @@ export function CandidatesView({
                   <button
                     type="button"
                     onClick={() => openDetail(cand)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1D7AFC] hover:bg-[#1565D8] text-white text-xs font-semibold transition-colors"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Screening Report</span>
@@ -574,7 +574,7 @@ export function CandidatesView({
                   <button
                     type="button"
                     onClick={() => exportScreeningReportPdf(selectedCandidate, activeDetailMatch)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1D7AFC] hover:bg-[#1565D8] text-white text-xs font-semibold"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Export PDF Report</span>

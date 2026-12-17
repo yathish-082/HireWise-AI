@@ -34,9 +34,21 @@ HireWise AI is a full-stack AI recruitment platform built with React, TypeScript
 
 ## Deployment (Vercel & Cloud Run)
 
-- **Frontend + Static Assets**: `npm run build` outputs to `dist/` (configured in `vercel.json`).
-- **Full-Stack Container / Cloud Run**: `npm run build && npm start` runs `server.ts` serving both `/api/*` and the compiled SPA on port `3000` (or `process.env.PORT`).
-- **API Endpoints**:
+### 1. Vercel Deployment Checklist
+- **Vercel Serverless API & SPA**: Configured in `vercel.json` (`dist/` for frontend, `/api/index.ts` for Express API routes).
+- **Important — Fix `Firebase: Error (auth/unauthorized-domain)` on Vercel**:
+  1. Open the [Firebase Console](https://console.firebase.google.com/) and select project **`charming-philosophy-z9v0l`**.
+  2. Go to **Authentication → Settings → Authorized domains**.
+  3. Click **Add domain** and add your Vercel hostname (e.g., `hirewise-ai-virid.vercel.app`).
+- **Environment Variables in Vercel** (Project Settings → Environment Variables):
+  - `GEMINI_API_KEY`
+  - `SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME` (from your PostgreSQL / Cloud SQL / Neon / Supabase database)
+  - Note: If deploying outside Google Cloud Run/AI Studio, ensure your PostgreSQL host accepts connections from Vercel or configure `SQL_HOST` to an externally reachable PostgreSQL instance and run `migrations/001_initial_schema.sql`.
+
+### 2. Full-Stack Container / Cloud Run
+- Run `npm run build && npm start` to run `server.ts`, serving both `/api/*` and the compiled SPA on port `3000` (or `process.env.PORT`).
+
+### 3. API Endpoints
   - `GET /api/health` — Database & Gemini readiness check
   - `GET /api/auth/me`, `PATCH /api/auth/profile` — Authenticated user sync & recruiter profile
   - `GET /api/dashboard` — Aggregated KPIs, pipeline counts, and top matches
@@ -45,3 +57,4 @@ HireWise AI is a full-stack AI recruitment platform built with React, TypeScript
   - `PATCH /api/matches/:id/stage`, `PATCH /api/matches/:id/override` — Human-reviewed pipeline transitions & score overrides
   - `POST /api/ai/explore` — Natural-language recruitment analytics copilot
   - `GET /api/admin/overview`, `PATCH /api/admin/users/:id`, `PATCH /api/admin/settings` — Admin governance
+

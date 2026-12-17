@@ -286,7 +286,7 @@ export function UploadScreenView({
               type="button"
               disabled={processing}
               onClick={handleProcessBatch}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D7AFC] hover:bg-[#1565D8] disabled:opacity-60 text-white text-xs font-semibold transition-colors"
             >
               {processing && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{processing ? 'Parsing & Screening with Gemini...' : 'Run AI Extraction & Screening'}</span>

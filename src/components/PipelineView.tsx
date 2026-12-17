@@ -150,7 +150,7 @@ export function PipelineView({
                                 {match.jobTitle}
                               </p>
                             </div>
-                            <span className="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-400 tabular-nums shrink-0">
+                            <span className="font-mono text-xs font-bold text-[#1D7AFC] dark:text-cyan-400 tabular-nums shrink-0">
                               {score}%
                             </span>
                           </div>

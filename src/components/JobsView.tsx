@@ -15,6 +15,7 @@ import { useToast } from './ToastProvider.tsx';
 interface JobsViewProps {
   jobs: JobOpening[];
   isDemo: boolean;
+  openCreateSignal?: number;
   onRefresh: () => Promise<void>;
   onDemoCreate: (job: JobOpening) => void;
   onDemoUpdate: (job: JobOpening) => void;
@@ -32,6 +33,7 @@ const DEFAULT_WEIGHTS: ScoringWeights = {
 export function JobsView({
   jobs,
   isDemo,
+  openCreateSignal = 0,
   onRefresh,
   onDemoCreate,
   onDemoUpdate,
@@ -60,7 +62,7 @@ export function JobsView({
   const [preferredSkillsText, setPreferredSkillsText] = useState('');
   const [weights, setWeights] = useState<ScoringWeights>(DEFAULT_WEIGHTS);
 
-  const openCreate = () => {
+  const openCreate = React.useCallback(() => {
     setEditingJob(null);
     setTitle('');
     setDepartment('Engineering');
@@ -75,7 +77,13 @@ export function JobsView({
     setWeights(DEFAULT_WEIGHTS);
     setAiPrompt('');
     setModalOpen(true);
-  };
+  }, []);
+
+  React.useEffect(() => {
+    if (openCreateSignal > 0) {
+      openCreate();
+    }
+  }, [openCreateSignal, openCreate]);
 
   const openEdit = (job: JobOpening) => {
     setEditingJob(job);
@@ -291,7 +299,7 @@ export function JobsView({
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D7AFC] hover:bg-[#1565D8] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>New Job Opening</span>
@@ -433,7 +441,7 @@ export function JobsView({
                   type="button"
                   disabled={aiLoading || !aiPrompt.trim()}
                   onClick={handleAiAssist}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0"
+                  className="px-4 py-2 rounded-lg bg-[#1D7AFC] hover:bg-[#1565D8] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shrink-0"
                 >
                   {aiLoading ? 'Drafting...' : 'Draft with Gemini'}
                 </button>
@@ -622,7 +630,7 @@ export function JobsView({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-xs font-semibold"
+                  className="px-5 py-2 rounded-xl bg-[#1D7AFC] hover:bg-[#1565D8] disabled:opacity-60 text-white text-xs font-semibold"
                 >
                   {saving ? 'Saving...' : editingJob ? 'Save Changes' : 'Publish Job Opening'}
                 </button>

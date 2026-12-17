@@ -216,7 +216,7 @@ export function AdminAndSettingsView({
             <button
               type="submit"
               disabled={savingProfile}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D7AFC] hover:bg-[#1565D8] text-white text-xs font-semibold"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{savingProfile ? 'Saving...' : 'Save Settings'}</span>

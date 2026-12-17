@@ -4,7 +4,6 @@ import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { eq, sql } from 'drizzle-orm';
-import { createServer as createViteServer } from 'vite';
 import { requireAdmin, requireAuth, type AuthRequest } from './src/middleware/auth.ts';
 import { db } from './src/db/index.ts';
 import {
@@ -573,6 +572,7 @@ app.patch('/api/admin/settings', requireAuth, requireAdmin, async (req: AuthRequ
 // Start Vite dev middleware or serve static production build
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -591,7 +591,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start HireWise AI server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  startServer().catch((err) => {
+    console.error('Failed to start HireWise AI server:', err);
+    process.exit(1);
+  });
+}
+
+export default app;

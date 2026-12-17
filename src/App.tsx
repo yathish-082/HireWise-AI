@@ -43,14 +43,14 @@ class AppErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#070B16] text-slate-100 flex items-center justify-center p-6">
-          <div className="max-w-md rounded-2xl border border-slate-800 bg-[#0B1120] p-6 text-center space-y-3">
+        <div className="min-h-screen bg-[#F6F8FC] text-slate-900 flex items-center justify-center p-6">
+          <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center space-y-3 shadow-sm">
             <h1 className="font-display text-lg font-bold">Something went wrong</h1>
-            <p className="text-xs text-slate-400">{this.state.message}</p>
+            <p className="text-xs text-slate-500">{this.state.message}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-[#1D7AFC] text-white text-xs font-semibold"
             >
               Reload HireWise AI
             </button>
@@ -66,13 +66,15 @@ function HireWiseAppContent() {
   const { pushToast } = useToast();
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('hirewise-theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   const [viewMode, setViewMode] = useState<'landing' | 'auth' | 'workspace'>('landing');
   const [isDemo, setIsDemo] = useState(false);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('dashboard');
   const [globalSearch, setGlobalSearch] = useState('');
+  const [openJobModalSignal, setOpenJobModalSignal] = useState(0);
+  const [focusAiInsightsSignal, setFocusAiInsightsSignal] = useState(0);
 
   // Auth & Live State
   const [authReady, setAuthReady] = useState(false);
@@ -182,7 +184,16 @@ function HireWiseAppContent() {
     setViewMode('landing');
   };
 
-  // Demo state helpers
+  const handleCreateJobShortcut = () => {
+    setActiveTab('jobs');
+    setOpenJobModalSignal((s) => s + 1);
+  };
+
+  const handleOpenCandidateFromDashboard = (candidateName: string) => {
+    setGlobalSearch(candidateName);
+    setActiveTab('candidates');
+  };
+
   const demoDashboard = buildDemoDashboard(demoJobs, demoCandidates);
 
   if (viewMode === 'landing') {
@@ -225,6 +236,10 @@ function HireWiseAppContent() {
     <WorkspaceLayout
       activeTab={activeTab}
       onSelectTab={setActiveTab}
+      onFocusAiInsights={() => {
+        setActiveTab('dashboard');
+        setFocusAiInsightsSignal((s) => s + 1);
+      }}
       theme={theme}
       onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
       user={dbUser}
@@ -238,9 +253,16 @@ function HireWiseAppContent() {
       {activeTab === 'dashboard' && (
         <DashboardView
           snapshot={activeDashboard}
+          candidates={activeCandidates}
+          user={dbUser}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
           loading={!isDemo && loadingWorkspace && !dashboard}
           isDemo={isDemo}
+          focusAiSignal={focusAiInsightsSignal}
           onNavigate={(tab) => setActiveTab(tab)}
+          onCreateNewJob={handleCreateJobShortcut}
+          onInspectCandidate={handleOpenCandidateFromDashboard}
           onRefresh={loadWorkspaceData}
         />
       )}
@@ -249,6 +271,7 @@ function HireWiseAppContent() {
         <JobsView
           jobs={activeJobs}
           isDemo={isDemo}
+          openCreateSignal={openJobModalSignal}
           onRefresh={loadWorkspaceData}
           onDemoCreate={(job) => setDemoJobs((prev) => [job, ...prev])}
           onDemoUpdate={(updated) =>

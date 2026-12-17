@@ -54,9 +54,9 @@ export function LandingPage({
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#070B16] dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-[#F6F8FC] text-slate-900 dark:bg-[#070B16] dark:text-slate-100 transition-colors">
       {/* Top Bar Contract: Zone 1 Brand — Zone 2 4 Nav Links — Zone 3 Primary Action */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#070B16]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#070B16]/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           <a
             href="#top"
@@ -66,16 +66,16 @@ export function LandingPage({
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href="#workflow" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
+            <a href="#workflow" className="hover:text-[#1D7AFC] dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
               How It Works
             </a>
-            <a href="#capabilities" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
+            <a href="#capabilities" className="hover:text-[#1D7AFC] dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
               Capabilities
             </a>
-            <a href="#architecture" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
+            <a href="#architecture" className="hover:text-[#1D7AFC] dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
               AI Architecture
             </a>
-            <a href="#security" className="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
+            <a href="#security" className="hover:text-[#1D7AFC] dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0">
               Responsible AI
             </a>
           </nav>
@@ -84,7 +84,7 @@ export function LandingPage({
             <button
               type="button"
               onClick={onGetStarted}
-              className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-indigo-500/20"
+              className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#1D7AFC] hover:bg-[#1565D8] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-blue-500/20"
             >
               Get Started
             </button>
@@ -95,13 +95,13 @@ export function LandingPage({
       <main id="top">
         {/* Hero Section */}
         <section className="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(79,70,229,0.16),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(6,182,212,0.12),_transparent_50%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(29,122,252,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(59,130,246,0.08),_transparent_50%)]" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-stretch">
               {/* Left Proposition Column */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <div className="flex items-center gap-3 text-xs font-medium text-indigo-600 dark:text-cyan-400 mb-5">
+                <div className="flex items-center gap-3 text-xs font-medium text-[#1D7AFC] dark:text-cyan-400 mb-5">
                   <span>Explainable Candidate Screening</span>
                   <span aria-hidden="true">·</span>
                   <span>Human-Reviewed Pipelines</span>
@@ -109,7 +109,7 @@ export function LandingPage({
                     type="button"
                     onClick={onToggleTheme}
                     aria-label="Toggle color theme"
-                    className="ml-auto inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                    className="ml-auto inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-[#1D7AFC] dark:hover:text-cyan-400 transition-colors"
                   >
                     {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
                     <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
@@ -128,7 +128,7 @@ export function LandingPage({
                   <button
                     type="button"
                     onClick={onGetStarted}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors shadow-lg shadow-indigo-600/25 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#1D7AFC] to-[#3B82F6] hover:from-[#1565D8] hover:to-[#2563EB] text-white font-semibold text-sm transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap shrink-0"
                   >
                     <span>Get Started</span>
                     <ArrowRight className="w-4 h-4" />
@@ -137,7 +137,7 @@ export function LandingPage({
                   <button
                     type="button"
                     onClick={onExploreDemo}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 hover:border-indigo-500 dark:hover:border-cyan-400 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 hover:border-[#1D7AFC] dark:hover:border-cyan-400 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Explore Platform</span>
                   </button>
