@@ -1,0 +1,6 @@
+{
+  "name": "HireWise AI",
+  "description": "Intelligent Candidate Screening and Recruitment Automation System powered by explainable AI, resume parsing, and human-reviewed candidate pipelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
