@@ -84,22 +84,22 @@ export function PipelineView({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-1.5">
-            <Search className="w-3.5 h-3.5 text-slate-400" />
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 sm:py-1.5 w-full sm:w-44">
+            <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search pipeline..."
-              className="bg-transparent text-xs text-slate-900 dark:text-white focus:outline-none w-36"
+              className="bg-transparent text-xs text-slate-900 dark:text-white focus:outline-none w-full"
             />
           </div>
 
           <select
             value={jobFilter}
             onChange={(e) => setJobFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200"
+            className="w-full sm:w-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 sm:py-1.5 text-xs text-slate-800 dark:text-slate-200"
           >
             <option value="all">All Jobs</option>
             {jobs.map((j) => (

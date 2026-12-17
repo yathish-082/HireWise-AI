@@ -257,16 +257,16 @@ export function DashboardView({
         <div className="h-14 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-4 space-y-5">
-            <div className="h-72 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
-            <div className="h-80 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
+            <div className="h-64 sm:h-72 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
+            <div className="h-72 sm:h-80 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
           </div>
           <div className="lg:col-span-8 space-y-5">
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
               <div className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
               <div className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
             </div>
-            <div className="h-80 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
+            <div className="h-72 sm:h-80 rounded-2xl bg-slate-200/70 dark:bg-slate-800/60" />
           </div>
         </div>
       </div>
@@ -296,13 +296,13 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => onNavigate('candidates')}
             title="View Candidates"
             aria-label="View Candidates"
-            className="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 hover:border-[#1D7AFC] hover:text-[#1D7AFC] flex items-center justify-center transition-colors"
+            className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 hover:border-[#1D7AFC] hover:text-[#1D7AFC] flex items-center justify-center transition-colors"
           >
             <Users className="w-4 h-4" />
           </button>
@@ -311,7 +311,7 @@ export function DashboardView({
             onClick={() => onNavigate('upload')}
             title="Upload Resumes"
             aria-label="Upload Resumes"
-            className="w-9 h-9 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 hover:border-[#1D7AFC] hover:text-[#1D7AFC] flex items-center justify-center transition-colors"
+            className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] text-slate-600 dark:text-slate-300 hover:border-[#1D7AFC] hover:text-[#1D7AFC] flex items-center justify-center transition-colors"
           >
             <UploadCloud className="w-4 h-4" />
           </button>
@@ -328,7 +328,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={onCreateNewJob}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#1D7AFC] to-[#3B82F6] hover:from-[#1565D8] hover:to-[#2563EB] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-500/25 transition-all whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-full bg-gradient-to-r from-[#1D7AFC] to-[#3B82F6] hover:from-[#1565D8] hover:to-[#2563EB] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-500/25 transition-all whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Create new job</span>
@@ -597,8 +597,8 @@ export function DashboardView({
               </button>
             </div>
 
-            {/* 5 Stage Metric Header Columns aligned above chart */}
-            <div className="grid grid-cols-5 gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+            {/* 5 Stage Metric Header Columns aligned above chart (responsive on small screens) */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pb-3 border-b border-slate-100 dark:border-slate-800/80">
               {progressFunnel.map((item) => (
                 <div key={item.stage} className="min-w-0">
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">

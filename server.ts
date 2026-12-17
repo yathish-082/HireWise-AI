@@ -5,7 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { eq, sql } from 'drizzle-orm';
 import { requireAdmin, requireAuth, type AuthRequest } from './src/middleware/auth.ts';
-import { db } from './src/db/index.ts';
+import { db, isDatabaseConfigured } from './src/db/index.ts';
 import {
   candidateJobMatches,
   candidates,
@@ -64,15 +64,22 @@ const upload = multer({
 // Public Health Check
 app.get('/api/health', async (_req, res) => {
   let dbHealthy = false;
-  try {
-    await db.execute(sql`SELECT 1`);
-    dbHealthy = true;
-  } catch (err) {
-    console.error('Health DB check error:', err);
+  let dbReason: string | undefined;
+  if (!isDatabaseConfigured()) {
+    dbReason = 'PostgreSQL environment variables (SQL_HOST or DATABASE_URL) are not configured.';
+  } else {
+    try {
+      await db.execute(sql`SELECT 1`);
+      dbHealthy = true;
+    } catch (err) {
+      console.error('Health DB check error:', err);
+      dbReason = err instanceof Error ? err.message : 'Database connection failed';
+    }
   }
   res.json({
     status: dbHealthy ? 'healthy' : 'degraded',
     database: dbHealthy ? 'connected' : 'unavailable',
+    databaseNote: dbReason,
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
     timestamp: new Date().toISOString(),
   });
@@ -568,6 +575,22 @@ app.patch('/api/admin/settings', requireAuth, requireAdmin, async (req: AuthRequ
     res.status(500).json({ error: error instanceof Error ? error.message : 'Failed to save setting' });
   }
 });
+
+// Ensure all Express errors on /api routes return structured JSON
+app.use(
+  (
+    err: unknown,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction,
+  ) => {
+    console.error('Unhandled server error:', err);
+    if (res.headersSent) return;
+    res.status(500).json({
+      error: err instanceof Error ? err.message : 'Internal server error',
+    });
+  },
+);
 
 // Start Vite dev middleware or serve static production build
 async function startServer() {

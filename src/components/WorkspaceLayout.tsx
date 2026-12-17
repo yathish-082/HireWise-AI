@@ -241,7 +241,7 @@ export function WorkspaceLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F8FC] text-slate-900 dark:bg-[#070B16] dark:text-slate-100 flex">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#F6F8FC] text-slate-900 dark:bg-[#070B16] dark:text-slate-100 flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-60 shrink-0 border-r border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0B1120] sticky top-0 h-screen">
         {sidebarContent}
@@ -251,12 +251,12 @@ export function WorkspaceLayout({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-900/40" onClick={() => setMobileOpen(false)} />
-          <aside className="relative w-64 bg-white dark:bg-[#0B1120] h-full border-r border-slate-200 dark:border-slate-800 z-10">
+          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-[#0B1120] h-full border-r border-slate-200 dark:border-slate-800 z-10 overflow-y-auto">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation"
-              className="absolute top-3 right-3 p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+              className="absolute top-3.5 right-3 p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
@@ -294,7 +294,7 @@ export function WorkspaceLayout({
                 <Bell className="w-4 h-4" />
               </button>
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-4 shadow-xl z-40">
+                <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-4 shadow-xl z-40">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                     <span className="text-xs font-semibold text-slate-900 dark:text-white">
                       Recent Activity
@@ -376,7 +376,7 @@ export function WorkspaceLayout({
           </div>
         )}
 
-        <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-[1440px] w-full mx-auto min-w-0">
           {children}
         </main>
       </div>

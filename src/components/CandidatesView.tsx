@@ -268,8 +268,8 @@ export function CandidatesView({
     <div className="space-y-6">
       {/* Filter & Compare Toolbar */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3 flex-1">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 flex-1 min-w-[200px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:flex xl:flex-wrap items-center gap-3 flex-1">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 sm:col-span-2 xl:flex-1 xl:min-w-[200px]">
             <Search className="w-4 h-4 text-slate-400 shrink-0" />
             <input
               type="text"
@@ -283,7 +283,7 @@ export function CandidatesView({
           <select
             value={jobFilter}
             onChange={(e) => setJobFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 text-xs text-slate-800 dark:text-slate-200"
+            className="w-full xl:w-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 text-xs text-slate-800 dark:text-slate-200"
           >
             <option value="all">All Job Openings</option>
             {jobs.map((j) => (
@@ -293,9 +293,11 @@ export function CandidatesView({
             ))}
           </select>
 
-          <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-500" />
-            <label className="tabular-nums">Min Score: {minScore}%</label>
+          <div className="flex items-center justify-between sm:justify-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <div className="flex items-center gap-1.5">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#1D7AFC]" />
+              <label className="tabular-nums whitespace-nowrap">Min Score: {minScore}%</label>
+            </div>
             <input
               type="range"
               min={0}
@@ -303,14 +305,14 @@ export function CandidatesView({
               step={5}
               value={minScore}
               onChange={(e) => setMinScore(Number(e.target.value))}
-              className="w-20 accent-indigo-600"
+              className="w-24 sm:w-20 accent-[#1D7AFC]"
             />
           </div>
 
           <select
             value={minExp}
             onChange={(e) => setMinExp(Number(e.target.value))}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 text-xs text-slate-800 dark:text-slate-200"
+            className="w-full xl:w-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070B16] px-3 py-2 text-xs text-slate-800 dark:text-slate-200"
           >
             <option value={0}>Any Experience</option>
             <option value={2}>2+ Years</option>
@@ -323,7 +325,7 @@ export function CandidatesView({
           type="button"
           disabled={compareIds.length < 2}
           onClick={() => setShowCompareModal(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1D7AFC] hover:bg-[#1565D8] disabled:opacity-45 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-full bg-[#1D7AFC] hover:bg-[#1565D8] disabled:opacity-45 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
         >
           <GitCompare className="w-4 h-4" />
           <span>Compare ({compareIds.length}/4)</span>
@@ -428,8 +430,8 @@ export function CandidatesView({
 
       {/* Side-by-Side Comparison Modal (2-4 candidates) */}
       {showCompareModal && comparedCandidates.length >= 2 && (
-        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-6 shadow-2xl space-y-6">
+        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+          <div className="w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-4 sm:p-6 shadow-2xl space-y-5 sm:space-y-6">
             <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
               <div>
                 <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
@@ -554,8 +556,8 @@ export function CandidatesView({
 
       {/* Detailed Candidate & Explainable AI Screening Report Modal */}
       {selectedCandidate && (
-        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-6 shadow-2xl space-y-6">
+        <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+          <div className="w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120] p-4 sm:p-6 shadow-2xl space-y-5 sm:space-y-6">
             {/* Modal Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
               <div>

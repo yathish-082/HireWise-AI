@@ -174,8 +174,8 @@ export function LandingPage({
               </div>
 
               {/* Right 3D Neural Core Canvas */}
-              <div className="lg:col-span-6 min-h-[380px] lg:min-h-[480px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#070B16] relative overflow-hidden">
-                <NeuralCore3D activeLayer={activeLayer} className="w-full h-full min-h-[380px] lg:min-h-[480px]" />
+              <div className="lg:col-span-6 min-h-[280px] sm:min-h-[380px] lg:min-h-[480px] rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#070B16] relative overflow-hidden">
+                <NeuralCore3D activeLayer={activeLayer} className="w-full h-full min-h-[280px] sm:min-h-[380px] lg:min-h-[480px]" />
                 <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-slate-300 bg-[#070B16]/80 border border-slate-800 rounded-xl px-4 py-2.5">
                   <span>
                     Active Layer:{' '}
